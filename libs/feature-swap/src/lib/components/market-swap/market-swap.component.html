@@ -1,0 +1,88 @@
+<div class="swap-form">
+  <div class="input-group">
+    <div class="label">Sell</div>
+    <div class="input-row">
+      <input
+        type="text"
+        inputmode="decimal"
+        class="amount-input"
+        [value]="sellAmount()"
+        placeholder="0"
+        (input)="onSellInput($any($event.target).value)"
+      />
+      <button class="token-btn" (click)="openSelector('sell')">
+        <img
+          class="token-icon"
+          src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/{{ baseToken().name.toLocaleLowerCase() }}.svg"
+          alt="{{ baseToken().symbol }}"
+        />
+        {{ baseToken().symbol }}
+        <span class="chevron"></span>
+      </button>
+    </div>
+  </div>
+
+  <button class="swap-arrow" (click)="swapDirection()">
+    <img src="./assets/svg/arrow-down.svg">
+    <span class="arrow-down"></span>
+  </button>
+
+  <div class="input-group">
+    <div class="label">Buy</div>
+    <div class="input-row">
+      <input
+        type="text"
+        inputmode="decimal"
+        class="amount-input"
+        [value]="buyAmount()"
+        placeholder="0"
+        (input)="onBuyInput($any($event.target).value)"
+        [readonly]="priority() === 'sell'"
+      />
+      <button class="token-btn" (click)="openSelector('buy')">
+        @if (quoteToken()) {
+          <img
+            class="token-icon"
+            src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/{{ quoteToken().name.toLocaleLowerCase() }}.svg"
+            alt="{{ quoteToken().symbol }}"
+          />
+        }
+        {{ quoteToken().symbol || 'Select token' }}
+        <span class="chevron"></span>
+      </button>
+    </div>
+  </div>
+
+  <button
+    class="action-btn"
+    [disabled]="!canSwap"
+    (click)="executeSwap()"
+  >
+    Sell {{ baseToken().symbol }}
+  </button>
+
+  <div class="exchange-rate">
+    1 {{ baseToken().symbol }} = {{ computedRate() }} {{ quoteToken().symbol }}
+    <span class="usd">(${{ price() | number:'1.2-2' }})</span>
+  </div>
+</div>
+
+@if (showModal()) {
+  <fs-token-select-modal
+    [forField]="modalFor"
+    (select)="selectToken($event, modalFor)"
+    (close)="showModal.set(false)"
+  ></fs-token-select-modal>
+}
+
+@if (showSuccessModal()) {
+  <fs-transaction-success-modal
+    [buyAmount]="lastSwap().buyAmount"
+    [sellAmount]="lastSwap().sellAmount"
+    [baseToken]="lastSwap().baseToken"
+    [quoteToken]="lastSwap().quoteToken"
+    [rate]="lastSwap().rate"
+    [usdValue]="lastSwap().usdValue"
+    (close)="showSuccessModal.set(false)"
+  />
+}

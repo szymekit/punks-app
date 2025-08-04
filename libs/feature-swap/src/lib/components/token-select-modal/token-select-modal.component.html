@@ -1,0 +1,30 @@
+<div class="select-modal">
+  <div class="modal-header">
+    <span>Select token</span>
+    <button class="close-btn" (click)="close.emit()">✕</button>
+  </div>
+  <div class="search-wrapper">
+    <input
+      type="text"
+      placeholder="Search"
+      [value]="searchTerm()"
+      (input)="onSearch($any($event.target).value)"
+    />
+    <span class="search-icon"></span>
+  </div>
+  <div class="token-list">
+    @for (t of filteredTokens(); track t) {
+    <div
+      class="token-item"
+      (click)="pick(t)"
+    >
+      <img class="token-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/{{ t.name.toLocaleLowerCase() }}.svg"
+           alt="{{t.symbol}}" />
+      <div class="token-info">
+        <span class="symbol">{{t.symbol}}</span>
+        <span class="name">{{t.name}}</span>
+      </div>
+    </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<div class="tabs">
+  <button class="tab" [class.active]="activeTab() === 'market'" (click)="activeTab.set('market')">Market</button>
+  <button class="tab" [class.active]="activeTab() === 'limit'" (click)="activeTab.set('limit')">Limit</button>
+</div>
+
+@switch (activeTab()) {
+  @case ('market') {
+    <fs-market-swap></fs-market-swap>
+  }
+  @case ('limit') {
+    <fs-limit-swap></fs-limit-swap>
+  }
+}

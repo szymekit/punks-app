@@ -1,0 +1,26 @@
+<div class="success-modal">
+  <div class="icon-wrapper">
+    <img src="./assets/svg/check.svg" alt="Success" />
+  </div>
+  <h2>Transaction finished!</h2>
+
+  <div class="info-box">
+    <div class="row">
+      <strong>Buy</strong>
+      <span>{{ buyAmount() }} {{ quoteToken().symbol }}</span>
+    </div>
+    <div class="row">
+      <strong>Sell</strong>
+      <span>{{ sellAmount() }} {{ baseToken().symbol }}</span>
+    </div>
+    <div class="row price">
+      <strong>Price</strong>
+      <span>
+        1 {{ baseToken().symbol }} = {{ rate() }} {{ quoteToken().symbol }}<br />
+        (${{ usdValue() }})
+      </span>
+    </div>
+  </div>
+
+  <button class="close-btn" (click)="close.emit()">Close</button>
+</div>

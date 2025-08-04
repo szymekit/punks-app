@@ -1,0 +1,29 @@
+.tabs {
+  margin-top: 4rem;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.tab {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 999px;
+  background: #1a1a1a;
+  color: #ccc;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &.active {
+    background: #57b679;
+    color: #121212;
+  }
+
+  &:hover:not(.active) {
+    background: #2e2e2e;
+    color: #fff;
+  }
+}
